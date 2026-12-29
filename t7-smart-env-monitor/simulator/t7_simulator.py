@@ -6,7 +6,7 @@ T7 环境监测与智能通风系统 —— PC 模拟器（同时扮演 节点 +
 阶段2使用：App 通过 MQTT 连同一个 broker 即可跑通端到端闭环；
 阶段3上板时，板A(节点)+板B(网关) 固件发/收与本脚本完全相同的 JSON（见 protocol.md）。
 
-用法（实验室建议先在本机装 mosquitto，再让模拟器和 App 都连它）：
+用法（建议先在本机安装 mosquitto，再让模拟器和 App 都连它）：
     uv run --with paho-mqtt python t7_simulator.py --host broker.emqx.io --port 1883 --period 5
 
 交互命令（在终端输入后回车）：

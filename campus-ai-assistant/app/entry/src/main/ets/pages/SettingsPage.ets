@@ -1,13 +1,13 @@
 /**
  * pages/SettingsPage.ets
  * ---------------------------------------------------------------------------
- * 设置页（手册 5.3、7.10）。
+ * 设置页。
  *
  *  - 接入模式：代理（推荐）/ 直连；
  *  - 代理地址、平台地址、模型名称都放在运行时配置里，改完保存即可，无需重新编译；
  *  - API Key 只在直连模式可填，输入框用 Password 类型打码，保存进应用沙箱；
  *  - “保存聊天记录”开关 + “清除全部聊天记录”入口（隐私要求）；
- *  - 底部显示上一次请求的状态码、耗时、上下文条数，方便写测试记录。
+ *  - 底部显示上一次请求的状态码、耗时、上下文条数，方便调试与问题排查。
  */
 import { common } from '@kit.AbilityKit';
 import { promptAction, router } from '@kit.ArkUI';
@@ -194,7 +194,7 @@ struct SettingsPage {
               .type(InputType.Password)
               .backgroundColor('#FFFFFF')
               .borderRadius(10)
-            Text('密钥只保存在本机沙箱；提交作业前请全局搜索「sk-」「Bearer」，确认代码里没有残留。')
+            Text('密钥只保存在本机沙箱；发布前请全局搜索「sk-」「Bearer」，确认代码里没有残留。')
               .fontSize(11)
               .fontColor('#8A8F99')
               .lineHeight(17)

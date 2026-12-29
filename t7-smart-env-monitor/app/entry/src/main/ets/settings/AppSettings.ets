@@ -1,4 +1,4 @@
-// 设置持久化：保存在本地 Preferences，App 重启后仍保留（指导书建议项）。
+// 设置持久化：保存在本地 Preferences，App 重启后仍保留。
 // 阈值修改时页面负责同步下发 set_thresholds 命令给网关。
 
 import preferences from '@ohos.data.preferences';

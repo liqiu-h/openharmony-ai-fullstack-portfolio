@@ -10,8 +10,8 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 export let serverIp: string = '127.0.0.1';
 export let serverPort: number = 4120;
 
-// 网络调试日志开关：做《网络调试实验手册》时保持 true；
-// 实验做完、平时跑可以改成 false，日志窗口就干净了
+// 网络调试日志开关：排查通信问题时保持 true；
+// 调试完成后可以改成 false，日志窗口会更干净
 const NET_DEBUG: boolean = true;
 
 // 打一条带 NETDBG 标签的网络日志（在 DevEco 的 Log 窗口里搜 NETDBG 就能看到）

@@ -1,7 +1,7 @@
 /**
  * service/ErrorText.ets
  * ---------------------------------------------------------------------------
- * 把 HTTP 状态码 / 网络错误码翻译成「人话」（手册 7.9）。
+ * 把 HTTP 状态码 / 网络错误码翻译成用户可读的提示。
  *
  * 三条原则：
  * 1. 说清原因——是密钥错了、被限流了，还是连不上电脑上的代理；
@@ -66,7 +66,7 @@ export function fromStatus(status: number, body: string): ChatError {
     return {
       code: status,
       message: withDetail('账户余额不足', body),
-      hint: '请联系老师充值或换用其他账号。'
+      hint: '请联系服务管理员检查账户额度，或换用其他账号。'
     };
   }
   if (status === 400 || status === 422) {
@@ -94,13 +94,13 @@ export function fromStatus(status: number, body: string): ChatError {
     return {
       code: status,
       message: withDetail('模型服务暂时不可用', body),
-      hint: '这是服务端故障，请稍后点「重试」；若持续出现请联系老师。'
+      hint: '这是服务端故障，请稍后点「重试」；若持续出现请联系服务管理员。'
     };
   }
   return {
     code: status,
     message: withDetail(`请求失败（HTTP ${status}）`, body),
-    hint: '请稍后重试；仍失败时把错误码记进测试记录并检查代理日志。'
+    hint: '请稍后重试；仍失败时记录错误码并检查代理日志。'
   };
 }
 
@@ -138,14 +138,14 @@ export function fromNetworkCode(code: number, message: string): ChatError {
     return {
       code: code,
       message: '不允许明文 HTTP 请求',
-      hint: '请确认 AppScope/app.json5 中的 network.cleartextTraffic 已设为 true（实验代理是 http:// 地址）。'
+      hint: '请确认 AppScope/app.json5 中的 network.cleartextTraffic 已设为 true（本地代理是 http:// 地址）。'
     };
   }
   if (code === 2300998) {
     return {
       code: code,
       message: '不允许访问该域名',
-      hint: '请检查地址是否写错，或换成实验允许的代理地址。'
+      hint: '请检查地址是否写错，或换成有效的代理地址。'
     };
   }
   return {

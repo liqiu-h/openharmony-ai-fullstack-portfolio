@@ -1,6 +1,6 @@
 {
   "modelVersion": "26.0.0",
-  "description": "课程表OCR智能录入实验",
+  "description": "课程表 OCR 智能录入应用",
   "dependencies": {},
   "devDependencies": {}
 }

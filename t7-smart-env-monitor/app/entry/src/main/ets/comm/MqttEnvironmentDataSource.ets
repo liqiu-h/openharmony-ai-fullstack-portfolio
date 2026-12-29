@@ -1,4 +1,4 @@
-// MQTT 数据源：阶段2联调使用，与 PC 模拟器（simulator/t7_simulator.py）对接。
+// MQTT 数据源：支持连接 PC 模拟器或板端网关的 MQTT 服务。
 // 基于 @ohos/mqtt 2.0.34 真实 API：
 //   new MqttClient({url, clientId}) → messageArrived(cb) → connect(opts) → subscribe(opts) → publish(opts)
 // 可靠性：连接失败/意外断线时按指数退避自动重连（3s → 6s → 12s → …，上限 30s）；

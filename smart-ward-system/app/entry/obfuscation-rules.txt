@@ -1,4 +1,4 @@
-# 本工程为课程实验代码，默认关闭混淆，便于对照实验手册阅读产物。
+# 默认关闭混淆，便于调试时对照源码；发布时可按需开启。
 # 如需开启，请在 entry/build-profile.json5 中把 ruleOptions.enable 置为 true。
 
 -enable-property-obfuscation

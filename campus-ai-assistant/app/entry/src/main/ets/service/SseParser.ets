@@ -1,11 +1,11 @@
 /**
  * service/SseParser.ets
  * ---------------------------------------------------------------------------
- * SSE 流式解析（手册 7.5）。
+ * SSE 流式解析。
  *
  * 网络是「按字节包」到达的，一包数据可能在任意位置被切断，所以要处理三件事：
  *  1. 半行：先用缓冲区攒着，见到换行符 \n 才切出一整行；
- *  2. 半个汉字：UTF-8 一个汉字占 3 字节，必须用 TextDecoder 的 {stream:true} 流式解码；
+ *  2. 半个汉字：UTF-8 一个汉字占 3 字节，需使用 util.TextDecoder 的流式解码；
  *  3. 坏片段：非 data: 行（注释、空行）跳过，JSON.parse 用 try/catch 兜底。
  *
  * 每解析出一点新增文字，就通过 onDelta 回调交给页面拼到同一条助手消息上。
@@ -72,7 +72,7 @@ export class SseParser {
       return; // SSE 注释行（有些服务端会用来发心跳）
     }
     if (!trimmed.startsWith('data:')) {
-      return; // 非 data 行不属于本实验的解析范围
+      return; // 非 data 行不属于当前解析范围
     }
     const payload: string = trimmed.substring(5).trim();
     if (payload.length === 0) {

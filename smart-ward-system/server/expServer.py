@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-故障注入服务器 —— 配合《网络调试实验手册.md》做实验用。
+故障注入服务器 —— 用于复现不同的 TCP 响应异常与弱网场景。
 
 在 simpleServer 目录下运行（和 simpleServer.py 同目录，共用 data.db）：
 
@@ -30,7 +30,7 @@ from typing import List, Tuple
 
 from simpleServer import SimpleServer
 
-# 每个实验的一句话说明（启动时打印，也用于参数校验）
+# 每个故障场景的一句话说明（启动时打印，也用于参数校验）
 EXPS = {
     'normal': '基线：正常回包，用来确认"没坏的时候是什么样"',
     'split': '把回包切成两段，中间停 1 秒',
@@ -45,7 +45,7 @@ EXPS = {
 # 单次 recv 最多读多少字节（和 simpleServer.py 一样，故意不循环，为了复现"请求被截断"）
 RECV_SIZE = 1024
 
-# big 实验返回多少行
+# big 场景返回多少行
 BIG_ROWS = 1000
 
 
@@ -57,7 +57,7 @@ class ExpServer(SimpleServer):
         self.exp = exp
 
     # ---------- 纯函数：把要发的数据切成若干段 ----------
-    # 写成 staticmethod 是为了不连数据库也能单独测试（见手册"进阶"一节）
+    # 写成 staticmethod 是为了不连数据库也能单独测试
 
     @staticmethod
     def find_mid_char_cut(payload: bytes) -> int:
@@ -116,7 +116,7 @@ class ExpServer(SimpleServer):
     def handle_client(self, client_socket: socket.socket):
         print('')
         print('=' * 60)
-        print('实验 [%s]  %s' % (self.exp, EXPS[self.exp]))
+        print('场景 [%s]  %s' % (self.exp, EXPS[self.exp]))
         print('=' * 60)
 
         # 1. 读请求（故意只 recv 一次，和原服务器一致）
@@ -155,7 +155,7 @@ class ExpServer(SimpleServer):
             payload = json.dumps(
                 self.process_request(request), ensure_ascii=False).encode('utf-8')
 
-        # 3. 按实验方案分段发出去
+        # 3. 按场景方案分段发出去
         chunks = self.build_chunks(self.exp, payload)
         print('回包总长 %d 字节，分 %d 段发。' % (len(payload), len(chunks)))
         for index, (chunk, delay) in enumerate(chunks):
@@ -169,7 +169,7 @@ class ExpServer(SimpleServer):
 
 
 def print_usage():
-    print('用法: py expServer.py <实验名> [--port 端口]')
+    print('用法: py expServer.py <场景名> [--port 端口]')
     print('')
     for name, desc in EXPS.items():
         print('  %-9s %s' % (name, desc))
@@ -205,13 +205,13 @@ def main():
         i += 1
 
     if exp not in EXPS:
-        print('没有这个实验：%s' % exp)
+        print('没有这个场景：%s' % exp)
         print('')
         print_usage()
         return
 
     print('=' * 60)
-    print('当前实验：%s' % exp)
+    print('当前场景：%s' % exp)
     print('%s' % EXPS[exp])
     print('=' * 60)
 
@@ -220,7 +220,7 @@ def main():
         server.start()
     except KeyboardInterrupt:
         print('')
-        print('已手动停止实验服务器。')
+        print('已手动停止故障注入服务器。')
 
 
 if __name__ == '__main__':

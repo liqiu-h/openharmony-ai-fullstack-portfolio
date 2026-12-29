@@ -73,7 +73,7 @@ export struct HomePage {
         .backgroundColor('#F5F7FA')
         .width('100%')
 
-        // 模拟测试按钮：仅 Mock 数据源下显示（答辩演示利器）
+        // 场景测试按钮：仅 Mock 数据源下显示，便于集中验证异常场景
         // 用 visibility 控制显隐，两行三列紧凑网格
         Column({ space: 8 }) {
           Text('🧪 模拟测试').fontSize(18).fontColor('#666666')

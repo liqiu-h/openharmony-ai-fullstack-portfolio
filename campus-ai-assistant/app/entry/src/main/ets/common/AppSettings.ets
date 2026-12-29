@@ -4,7 +4,7 @@
  * 运行时配置：地址、模型、接入模式、密钥、是否保存聊天记录。
  *
  * 这些值都不写死在代码里，而是由「设置页」填写后存进 Preferences，
- * 所以换电脑 / 换模型 / 换代理地址都不用重新编译 App（手册 7.4、7.10）。
+ * 所以换电脑 / 换模型 / 换代理地址都不用重新编译 App。
  */
 
 export class AppSettings {
@@ -20,7 +20,7 @@ export class AppSettings {
   apiKey: string = '';
   /** 是否把聊天记录保存到本机 */
   saveHistory: boolean = true;
-  /** 是否让电脑上的代理先联网搜索，再把资料交给模型（老师新增要求） */
+  /** 是否让电脑上的代理先联网搜索，再把资料交给模型 */
   webSearch: boolean = true;
 
   isDirect(): boolean {
