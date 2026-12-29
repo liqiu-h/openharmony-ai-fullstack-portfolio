@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "环境管家主模块（T7 环境监测与智能通风）"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "环境管家——环境监测与智能通风远程监控"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "环境管家"
+    },
+    {
+      "name": "reason_internet",
+      "value": "连接 MQTT 服务器接收传感器数据并下发控制指令"
+    },
+    {
+      "name": "reason_network_info",
+      "value": "查询网络状态以确保 MQTT 连接可用"
+    }
+  ]
+}

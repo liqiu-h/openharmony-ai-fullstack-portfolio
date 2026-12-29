@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "课程表OCR智能录入"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "课程表OCR智能录入"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "课程表OCR"
+    }
+  ]
+}

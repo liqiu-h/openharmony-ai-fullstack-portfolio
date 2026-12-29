@@ -1,0 +1,16 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+
+# 服务器端运行产物（数据库每次启动会自动建表并写入预置数据）
+/server/ward.db
+/server/__pycache__

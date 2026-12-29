@@ -1,0 +1,6 @@
+{
+  "modelVersion": "26.0.0",
+  "description": "校园AI助手：安全可控、带上下文的校园问答应用（HarmonyOS / ArkTS / Stage 模型）",
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "智慧病房主模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "通过网络连接本地服务器，实时监控病房病人血压、血糖、血氧"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "智慧病房"
+    },
+    {
+      "name": "reason_internet",
+      "value": "连接智慧病房服务器读取病人健康管理数据"
+    },
+    {
+      "name": "reason_network_info",
+      "value": "读取当前网络状态以判断与服务器的连接是否可用"
+    }
+  ]
+}

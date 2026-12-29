@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "com.llc9973.t7environmentmonitor",
+    "vendor": "llc9973",
+    "versionCode": 1000000,
+    "versionName": "1.0.0",
+    "icon": "$media:app_icon",
+    "label": "$string:app_name"
+  }
+}

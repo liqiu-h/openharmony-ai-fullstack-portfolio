@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Smart Ward main module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Monitor patient blood pressure, glucose and SpO2 in real time over TCP"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "SmartWard"
+    },
+    {
+      "name": "reason_internet",
+      "value": "Connect to the smart ward server to read patient health data"
+    },
+    {
+      "name": "reason_network_info",
+      "value": "Read network status to check the server connection"
+    }
+  ]
+}

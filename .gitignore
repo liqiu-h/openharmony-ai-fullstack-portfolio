@@ -1,0 +1,32 @@
+# Build & Dependencies
+node_modules/
+oh_modules/
+.hvigor/
+build/
+.preview/
+.cxx/
+__pycache__/
+*.pyc
+
+# IDE & OS
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets, Certs & Logs
+*.p12
+*.cer
+*.p7b
+*.jks
+*.keystore
+*.log
+*.db
+.env
+
+# Reports, Docs & Media
+*.docx
+*.pdf
+*.pptx
+*.hap
+*.app
+*.zip
