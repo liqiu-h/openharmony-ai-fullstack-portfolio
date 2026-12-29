@@ -1,10 +1,16 @@
 # AI Full-Stack & OpenHarmony Portfolio
 
+[![Python CI](https://github.com/liqiu-h/openharmony-ai-fullstack-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/liqiu-h/openharmony-ai-fullstack-portfolio/actions/workflows/ci.yml)
+
 > 端侧 AI 应用 · OpenHarmony（ArkTS / ArkUI）· Python 全栈 · 端侧 OCR · 星闪（SLE）与物联网通信
 
 本仓库整理了 4 个完整工程源码，覆盖 **LLM 应用、端侧 AI 视觉、端侧物联网与 TCP 实时数据系统**。仓库仅保留源码，不包含签名证书、API 密钥与本地构建产物。
 
 > **验证状态**：4 个项目均已完成 HarmonyOS 真机 / WS63E 开发板实测；仓库同时保留 PC 模拟器与 Mock 模式，便于复现异常、验证降级流程和回归测试。
+
+## 持续集成（CI）
+
+仓库使用 GitHub Actions 执行 Python 语法检查与单元测试，覆盖 AI 代理的文本清洗、SSE 输出、查询构造、结果去重、限流阈值，以及 TCP 故障注入服务的分片逻辑。工作流位于 [`.github/workflows/ci.yml`](./.github/workflows/ci.yml)。
 
 ---
 
